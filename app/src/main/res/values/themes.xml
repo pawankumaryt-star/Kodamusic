@@ -5,8 +5,8 @@
 
     <!-- Splash Screen Theme (Android 12+) -->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <!-- Set the splash screen background color (Deep Purple) -->
-        <item name="windowSplashScreenBackground">#000000</item>
+        <!-- PN STREAM brand field, matching the launcher icon's gradient start -->
+        <item name="windowSplashScreenBackground">#14061F</item>
         <!-- Use the animated vector drawable we created -->
         <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash</item>
         <!-- Set the animation duration (match the AVD duration) -->

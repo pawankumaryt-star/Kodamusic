@@ -15,7 +15,7 @@ import java.io.OutputStream
  * Where a download lands in the user's shared storage.
  *
  * Both live under the public Downloads directory so they show up in the Files
- * app as Downloads > Koda > Music / Video. [Environment.DIRECTORY_DOWNLOADS] is
+ * app as Downloads > PN STREAM > Music / Video. [Environment.DIRECTORY_DOWNLOADS] is
  * the string "Download" (singular) even though Files displays it as "Downloads"
  * - do not spell it out by hand.
  */
@@ -28,7 +28,7 @@ enum class DownloadMediaType(
     VIDEO("Video", "video/mp4", "mp4");
 
     val relativePath: String
-        get() = "${Environment.DIRECTORY_DOWNLOADS}/Koda/$folderName"
+        get() = "${Environment.DIRECTORY_DOWNLOADS}/PN STREAM/$folderName"
 }
 
 /**
@@ -95,7 +95,7 @@ class DownloadStorage(private val context: Context) {
             .trim('.')
             .take(MAX_NAME_LENGTH)
             .trim()
-            .ifBlank { "Koda download" }
+            .ifBlank { "PN STREAM download" }
     }
 
     /**

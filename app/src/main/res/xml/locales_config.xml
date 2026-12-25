@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Languages Koda ships translations for. Referenced from the manifest's
+  Languages PN STREAM ships translations for. Referenced from the manifest's
   android:localeConfig so Android 13+ offers per-app language selection in
   system settings, and so the app follows the choice without a restart.
 -->

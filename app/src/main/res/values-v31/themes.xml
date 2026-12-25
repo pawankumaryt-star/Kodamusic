@@ -3,10 +3,12 @@
 
     <style name="Theme.IvorMusic" parent="android:Theme.Material.Light.NoActionBar" />
 
-    <!-- Splash Screen Theme (Android 12+) — uses Material You dynamic color -->
+    <!-- Splash Screen Theme (Android 12+) -->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <!-- Dynamic wallpaper-derived dark background (neutral shade 900) -->
-        <item name="windowSplashScreenBackground">@android:color/system_neutral1_900</item>
+        <!-- PN STREAM brand field, matching the launcher icon's gradient start.
+             A fixed color rather than the wallpaper's neutral: the mark is
+             purple, and a wallpaper-derived background can make it unreadable. -->
+        <item name="windowSplashScreenBackground">#14061F</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
         <item name="postSplashScreenTheme">@style/Theme.IvorMusic</item>

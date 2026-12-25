@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Koda</string>
+    <string name="app_name">PN STREAM</string>
     <string name="now_playing_channel_name">در حال پخش</string>
     <string name="video_playback_channel_name">پخش ویدیو</string>
 
@@ -38,7 +38,7 @@
     <string name="local_only_video_library_subtitle">کتابخانه ویدیو به اینترنت نیاز دارد. برای دیدن آن، «فقط محلی» را در تنظیمات خاموش کنید.</string>
     <string name="local_only_update_subtitle">بررسی به‌روزرسانی به اینترنت نیاز دارد. برای بررسی، «فقط محلی» را در تنظیمات خاموش کنید.</string>
 
-    <string name="crash_dialog_title">Koda بار گذشته کرش کرد</string>
+    <string name="crash_dialog_title">PN STREAM بار گذشته کرش کرد</string>
     <string name="crash_dialog_message">در جلسه قبلی شما مشکلی پیش آمد. می‌توانید گزارش اشکال همراه با جزئیات بفرستید - مادامی که انتخاب به اشتراک‌گذاری نکنید، چیزی از دستگاه شما خارج نمی‌شود.</string>
     <string name="crash_dialog_view_report">مشاهده و گزارش</string>
     <string name="crash_dialog_not_now">فعلاً نه</string>

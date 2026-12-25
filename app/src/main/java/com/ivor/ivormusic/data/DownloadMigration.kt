@@ -12,7 +12,7 @@ import java.io.File
 
 /**
  * One-time move of downloads out of the app's private `filesDir/music` and into
- * shared storage under Downloads/Koda, so they are reachable from the Files app.
+ * shared storage under Downloads/PN STREAM, so they are reachable from the Files app.
  *
  * Two properties matter more than speed here:
  *
@@ -90,7 +90,7 @@ object DownloadMigration {
                     }
 
                     val fileName = storage.buildFileName(
-                        title = entry.optString("title", "Koda download"),
+                        title = entry.optString("title", "PN STREAM download"),
                         artist = entry.optString("artist", ""),
                         type = DownloadMediaType.MUSIC
                     )

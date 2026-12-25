@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Koda</string>
+    <string name="app_name">PN STREAM</string>
     <string name="now_playing_channel_name">正在播放</string>
     <string name="video_playback_channel_name">影片播放</string>
 
@@ -38,7 +38,7 @@
     <string name="local_only_video_library_subtitle">影片媒體庫需要網際網路。請前往設定關閉「僅本機」模式以查看。</string>
     <string name="local_only_update_subtitle">檢查更新需要網際網路。請前往設定關閉「僅本機」模式以檢查更新。</string>
 
-    <string name="crash_dialog_title">Koda 上次發生當機</string>
+    <string name="crash_dialog_title">PN STREAM 上次發生當機</string>
     <string name="crash_dialog_message">上一次工作階段發生錯誤。你可以傳送含有詳細資訊的錯誤報告——除非你選擇分享，否則不會有任何資料離開你的裝置。</string>
     <string name="crash_dialog_view_report">檢視並回報</string>
     <string name="crash_dialog_not_now">暫不處理</string>

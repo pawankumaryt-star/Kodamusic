@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Koda</string>
+    <string name="app_name">PN STREAM</string>
     <string name="now_playing_channel_name">Şimdi çalıyor</string>
     <string name="video_playback_channel_name">Video oynatma</string>
 
@@ -38,7 +38,7 @@
     <string name="local_only_video_library_subtitle">Video kitaplığı internet gerektirir. Görmek için Ayarlar\'dan Yalnızca yerel modunu kapatın.</string>
     <string name="local_only_update_subtitle">Güncelleme kontrolü internet gerektirir. Kontrol etmek için Ayarlar\'dan Yalnızca yerel modunu kapatın.</string>
 
-    <string name="crash_dialog_title">Koda geçen sefer çöktü</string>
+    <string name="crash_dialog_title">PN STREAM geçen sefer çöktü</string>
     <string name="crash_dialog_message">Önceki oturumunuzda bir şeyler ters gitti. Ayrıntılarla bir hata raporu gönderebilirsiniz - paylaşmayı seçmediğiniz sürece hiçbir şey cihazınızdan ayrılmaz.</string>
     <string name="crash_dialog_view_report">Görüntüle ve bildir</string>
     <string name="crash_dialog_not_now">Şimdi değil</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Koda</string>
+    <string name="app_name">PN STREAM</string>
     <string name="now_playing_channel_name">Tocando agora</string>
     <string name="video_playback_channel_name">Reprodução de vídeo</string>
 
@@ -38,7 +38,7 @@
     <string name="local_only_video_library_subtitle">A biblioteca de vídeos precisa de internet. Desative o modo Somente local nas Configurações para vê-la.</string>
     <string name="local_only_update_subtitle">A verificação de atualizações precisa de internet. Desative o modo Somente local nas Configurações para verificar atualizações.</string>
 
-    <string name="crash_dialog_title">O Koda travou na última vez</string>
+    <string name="crash_dialog_title">O PN STREAM travou na última vez</string>
     <string name="crash_dialog_message">Algo deu errado na sua sessão anterior. Você pode enviar um relatório de erro com os detalhes - nada sai do seu dispositivo a menos que você escolha compartilhar.</string>
     <string name="crash_dialog_view_report">Ver e reportar</string>
     <string name="crash_dialog_not_now">Agora não</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Koda</string>
+    <string name="app_name">PN STREAM</string>
     <string name="now_playing_channel_name">กำลังเล่น</string>
     <string name="video_playback_channel_name">การเล่นวิดีโอ</string>
 
@@ -38,7 +38,7 @@
     <string name="local_only_video_library_subtitle">คลังวิดีโอต้องใช้อินเทอร์เน็ต ปิดโหมดภายในเครื่องเท่านั้นในการตั้งค่าเพื่อดู</string>
     <string name="local_only_update_subtitle">การตรวจสอบอัปเดตต้องใช้อินเทอร์เน็ต ปิดโหมดภายในเครื่องเท่านั้นในการตั้งค่าเพื่อตรวจสอบ</string>
 
-    <string name="crash_dialog_title">Kodaหยุดทำงานเมื่อครั้งก่อน</string>
+    <string name="crash_dialog_title">PN STREAMหยุดทำงานเมื่อครั้งก่อน</string>
     <string name="crash_dialog_message">เกิดข้อผิดพลาดในเซสชันก่อนหน้า คุณส่งรายงานบั๊กพร้อมรายละเอียดได้ - ไม่มีอะไรออกจากอุปกรณ์ของคุณเว้นแต่คุณจะเลือกแชร์</string>
     <string name="crash_dialog_view_report">ดูและรายงาน</string>
     <string name="crash_dialog_not_now">ไว้ก่อน</string>
