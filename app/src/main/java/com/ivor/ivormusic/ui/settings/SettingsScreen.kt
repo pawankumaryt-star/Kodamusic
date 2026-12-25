@@ -2016,19 +2016,14 @@ private fun ExpressiveAboutDialog(
                             Box(
                                 modifier = Modifier
                                     .size(112.dp)
-                                    .clip(MaterialShapes.SoftBurst.toShape()),
+                                    .clip(CircleShape),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                // The mark is white on the launcher's purple field,
-                                // so it carries that field here too instead of
-                                // sitting on a theme container that may be light.
+                                // The badge carries its own black field and glow,
+                                // so it is drawn whole rather than layered over a
+                                // theme container that may be light.
                                 androidx.compose.foundation.Image(
-                                    painter = painterResource(R.drawable.ic_launcher_background),
-                                    contentDescription = null,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
-                                androidx.compose.foundation.Image(
-                                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                                    painter = painterResource(R.drawable.pn_logo),
                                     contentDescription = stringResource(R.string.app_name),
                                     modifier = Modifier.fillMaxSize(),
                                 )

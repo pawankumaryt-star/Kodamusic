@@ -5,12 +5,12 @@
 
     <!-- Splash Screen Theme (Android 12+) -->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <!-- PN STREAM brand field, matching the launcher icon's gradient start.
-             A fixed color rather than the wallpaper's neutral: the mark is
-             purple, and a wallpaper-derived background can make it unreadable. -->
-        <item name="windowSplashScreenBackground">#14061F</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash</item>
-        <item name="windowSplashScreenAnimationDuration">800</item>
+        <!-- The badge artwork is drawn on black, so the splash field is that same
+             black: the disc then has no visible edge and the mark reads as the
+             glow it is. A wallpaper-derived field can make a purple mark
+             unreadable. -->
+        <item name="windowSplashScreenBackground">@color/black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/pn_splash_logo</item>
         <item name="postSplashScreenTheme">@style/Theme.IvorMusic</item>
     </style>
 </resources>
