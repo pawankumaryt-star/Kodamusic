@@ -1105,7 +1105,7 @@ private fun SettingsHub(
     }
 
     val storageValue = buildString {
-        append(if (privateDownloadsEnabled) "Private downloads" else "Downloads/Koda")
+        append(if (privateDownloadsEnabled) "Private downloads" else "Downloads/PN STREAM")
         append(" · ")
         append(
             if (cacheEnabled) {
@@ -1654,7 +1654,7 @@ internal fun subscribeTargetLabel(value: String): String = when (value) {
 /** Longer picker-row description for a subscription source option. */
 private fun subscriptionSourceOptionLabel(value: String): Pair<String, String> = when (value) {
     ThemePreferences.SUBSCRIPTIONS_LOCAL ->
-        "On this device" to "Only channels you follow inside Koda"
+        "On this device" to "Only channels you follow inside PN STREAM"
     ThemePreferences.SUBSCRIPTIONS_YOUTUBE ->
         "YouTube account" to "Only channels your Google account is subscribed to"
     else ->
@@ -2016,12 +2016,14 @@ private fun ExpressiveAboutDialog(
                             Box(
                                 modifier = Modifier
                                     .size(112.dp)
-                                    .clip(MaterialShapes.SoftBurst.toShape())
-                                    .background(MaterialTheme.colorScheme.primaryContainer),
+                                    .clip(CircleShape),
                                 contentAlignment = Alignment.Center,
                             ) {
+                                // The badge carries its own black field and glow,
+                                // so it is drawn whole rather than layered over a
+                                // theme container that may be light.
                                 androidx.compose.foundation.Image(
-                                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                                    painter = painterResource(R.drawable.pn_logo),
                                     contentDescription = stringResource(R.string.app_name),
                                     modifier = Modifier.fillMaxSize(),
                                 )

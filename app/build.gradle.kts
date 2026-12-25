@@ -30,8 +30,8 @@ android {
         // platform did not gain until API 33.
         minSdk = 30
         targetSdk = 36
-        versionCode = 27
-        versionName = "4.9"
+        versionCode = 28
+        versionName = "5.0"
         manifestPlaceholders["appLabel"] = "@string/app_name"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -95,7 +95,7 @@ android {
             // widgets, media session and sign-in state during testing.
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            manifestPlaceholders["appLabel"] = "Koda Debug"
+            manifestPlaceholders["appLabel"] = "PN STREAM Debug"
         }
         release {
             signingConfig = signingConfigs.getByName("release")
@@ -167,8 +167,10 @@ kotlin {
 
 // Build info available via BuildConfig
 android.defaultConfig.apply {
-    buildConfigField("String", "GITHUB_REPO", "\"ivorisnoob/Koda\"")
-    buildConfigField("String", "GITHUB_USERNAME", "\"ivorisnoob\"")
+    // PN STREAM's own release feed. The in-app update check reads this
+    // repository's latest GitHub Release, and the About page links here.
+    buildConfigField("String", "GITHUB_REPO", "\"PawanKumar0p/PN-STREAM\"")
+    buildConfigField("String", "GITHUB_USERNAME", "\"PawanKumar0p\"")
 }
 
 dependencies {

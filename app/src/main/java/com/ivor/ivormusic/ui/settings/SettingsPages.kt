@@ -1819,7 +1819,7 @@ internal fun AdvancedSettingsPage(
                     SettingsRow(
                         icon = Icons.Rounded.DirectionsCar,
                         title = "Android Auto",
-                        subtitle = "Koda missing from your car? Start here",
+                        subtitle = "PN STREAM missing from your car? Start here",
                         onClick = onOpenAutoHelp,
                         showChevron = true
                     )

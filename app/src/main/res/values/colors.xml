@@ -8,6 +8,11 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
+    <!-- The field behind the PN STREAM badge. The badge artwork is drawn on
+         black, so the adaptive icon's background is that same black: any mask
+         shape then reads as the artwork's own edge rather than a seam. -->
+    <color name="ic_launcher_background">#FF000000</color>
+
     <!--
         Notification colours.
 

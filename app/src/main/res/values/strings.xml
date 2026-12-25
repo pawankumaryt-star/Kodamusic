@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Koda</string>
+    <string name="app_name">PN STREAM</string>
 
     <!--
       Shared by the MediaStyle notification and the playback progress Live
@@ -93,7 +93,7 @@
     <string name="local_only_update_subtitle">Update checks need the internet. Turn off Local only in Settings to check for updates.</string>
 
     <!-- Crash report prompt (MainActivity) -->
-    <string name="crash_dialog_title">Koda crashed last time</string>
+    <string name="crash_dialog_title">PN STREAM crashed last time</string>
     <string name="crash_dialog_message">Something went wrong on your previous session. You can send a bug report with the details - nothing leaves your device unless you choose to share it.</string>
     <string name="crash_dialog_view_report">View &amp; report</string>
     <string name="crash_dialog_not_now">Not now</string>
@@ -236,7 +236,7 @@
     <string name="sp_replace_session_cookies">Replace Session Cookies</string>
     <string name="sp_replace_session_cookies_sub">Paste a fresh cookie header if your session goes stale</string>
     <string name="sp_sign_out_sub">Disconnect your YouTube account</string>
-    <string name="sp_signed_out_info">Koda works signed out. Signing in adds your playlists, liked songs, subscriptions and watch history.</string>
+    <string name="sp_signed_out_info">PN STREAM works signed out. Signing in adds your playlists, liked songs, subscriptions and watch history.</string>
     <string name="sp_connect_youtube_music">Connect YouTube Music</string>
     <string name="sp_connect_youtube_music_sub">Sign in to access your playlists and liked songs</string>
     <string name="sp_sign_in_cookies">Sign In With Cookies</string>
@@ -250,7 +250,7 @@
     <string name="about_developer">Developer</string>
     <string name="about_debug">Debug</string>
     <string name="about_release">Release</string>
-    <string name="about_title">About Koda</string>
+    <string name="about_title">About PN STREAM</string>
     <string name="about_build_details">Build details</string>
     <string name="about_package">Package</string>
     <string name="about_device">Device</string>
@@ -258,11 +258,11 @@
     <string name="about_project">Project</string>
     <string name="about_update_subtitle">See the installed build, latest release and compatible APK</string>
     <string name="about_source_code">Source code</string>
-    <string name="about_source_subtitle">Read, inspect or contribute to Koda on GitHub</string>
+    <string name="about_source_subtitle">Read, inspect or contribute to PN STREAM on GitHub</string>
     <string name="about_license">License</string>
     <string name="about_license_subtitle">GNU General Public License v3.0</string>
     <string name="about_report_issue_subtitle">Open a new issue on GitHub</string>
-    <string name="about_open_source_note">Koda is open source under GPL-3.0. The app mark and build details above are bundled with the app, so this page is complete before anything is fetched.</string>
+    <string name="about_open_source_note">PN STREAM is open source under GPL-3.0. The app mark and build details above are bundled with the app, so this page is complete before anything is fetched.</string>
     <string name="cd_profile_picture">Profile Picture</string>
     <string name="cd_developer_avatar">Developer Avatar</string>
     <string name="sp_connected">Connected</string>
@@ -285,7 +285,7 @@
     <string name="sb_hub_sub">Skip sponsored and off-topic parts of videos</string>
     <string name="sb_enable">Enable SponsorBlock</string>
     <string name="sb_enable_sub">Look up crowd-sourced segments for videos you watch</string>
-    <string name="sb_privacy_note">Koda never sends the video ID. It sends the first four characters of a hash of it and picks your video out of the results locally, so sponsor.ajay.app cannot tell what you are watching.</string>
+    <string name="sb_privacy_note">PN STREAM never sends the video ID. It sends the first four characters of a hash of it and picks your video out of the results locally, so sponsor.ajay.app cannot tell what you are watching.</string>
     <string name="sb_categories">Categories</string>
     <string name="sb_categories_sub">Choose what happens for each kind of segment</string>
     <string name="sb_behaviour">Behaviour</string>
@@ -325,7 +325,7 @@
         <item quantity="one">%1$d category</item>
         <item quantity="other">%1$d categories</item>
     </plurals>
-    <string name="sp_display_size_sub">Make everything in Koda smaller or larger</string>
+    <string name="sp_display_size_sub">Make everything in PN STREAM smaller or larger</string>
     <string name="sp_display_size_preview">Preview</string>
     <string name="sp_display_size_scale">Scale</string>
     <string name="sp_display_size_about">About this setting</string>
@@ -350,7 +350,7 @@
     <string name="sp_save_listening_history">Save Listening History</string>
     <string name="sp_streaming_quality">Streaming quality</string>
     <string name="sp_quality_per_network">Quality per network</string>
-    <string name="sp_quality_network_hint">Koda picks these based on the connection in use</string>
+    <string name="sp_quality_network_hint">PN STREAM picks these based on the connection in use</string>
     <string name="sp_music_quality">Music quality</string>
     <string name="sp_video_quality">Video quality</string>
     <string name="sp_prefer_hdr">Prefer HDR video</string>
@@ -382,8 +382,8 @@
     <string name="qd_music_mobile_desc">Songs stream at this quality on mobile data.</string>
 
     <!-- Android Auto help -->
-    <string name="auto_help_subtitle">Why Koda may not appear in your car</string>
-    <string name="auto_help_intro">Android Auto hides media apps that were not installed from the Play Store. Koda ships as a download from GitHub, so it stays invisible until you allow it - this is Auto\'s rule, not a bug in Koda.</string>
+    <string name="auto_help_subtitle">Why PN STREAM may not appear in your car</string>
+    <string name="auto_help_intro">Android Auto hides media apps that were not installed from the Play Store. PN STREAM ships as a download from GitHub, so it stays invisible until you allow it - this is Auto\'s rule, not a bug in PN STREAM.</string>
     <string name="auto_help_step1">Open the Android Auto app on your phone and tap its version info repeatedly until developer mode is offered</string>
     <string name="auto_help_step2">Open Developer settings from the menu</string>
     <string name="auto_help_step3">Turn on \u0022Unknown sources\u0022</string>
@@ -422,15 +422,15 @@
     <string name="sp_fast_refresh_off">Full details for every video - slow on a large subscription list</string>
     <string name="sp_downloads">Downloads</string>
     <string name="sp_private_downloads">Private downloads</string>
-    <string name="sp_private_downloads_on">New audio and video stay inside Koda and are removed on uninstall</string>
-    <string name="sp_private_downloads_off">New audio and video appear in Downloads/Koda</string>
+    <string name="sp_private_downloads_on">New audio and video stay inside PN STREAM and are removed on uninstall</string>
+    <string name="sp_private_downloads_off">New audio and video appear in Downloads/PN STREAM</string>
     <string name="sp_private_downloads_note">Album art stays hidden from Gallery in either mode. Existing downloads stay where they are.</string>
     <string name="sp_cache">Cache</string>
     <string name="sp_cache_music">Cache Playback</string>
     <string name="sp_cache_music_sub">Store streamed songs and videos for faster replay and seeking</string>
     <string name="sp_local_cache">Local Cache</string>
     <string name="sp_max_cache_size">Max Cache Size</string>
-    <string name="sp_cache_size_large_warning">Koda only fills the cache as you listen, but it can grow to %1$s of device storage before it starts evicting older songs.</string>
+    <string name="sp_cache_size_large_warning">PN STREAM only fills the cache as you listen, but it can grow to %1$s of device storage before it starts evicting older songs.</string>
     <string name="sp_cache_size_low_space">Only %1$s free on this device. The cache will stop growing when the space runs out, and other apps have to share it.</string>
     <string name="sp_clear_cache">Clear Cache</string>
     <string name="sp_clear_cache_sub">Free up storage space</string>
@@ -440,11 +440,11 @@
     <string name="sp_live_playback_updates">Live playback updates</string>
     <string name="sp_live_playback_updates_sub">Show what\'s playing as a live status bar chip</string>
     <string name="sp_blocked_by_system">Blocked by system settings</string>
-    <string name="sp_blocked_by_system_sub">Allow live updates for Koda in Android settings</string>
+    <string name="sp_blocked_by_system_sub">Allow live updates for PN STREAM in Android settings</string>
     <string name="sp_new_uploads">New uploads</string>
     <string name="sp_notify_new_uploads">Notify about new uploads</string>
     <string name="sp_notify_new_uploads_on">Checks channels you follow on this device</string>
-    <string name="sp_notify_new_uploads_off">Off: Koda only checks while you are using it</string>
+    <string name="sp_notify_new_uploads_off">Off: PN STREAM only checks while you are using it</string>
     <string name="sp_channels">Channels</string>
     <string name="sp_choose_notifiers">Choose who may notify you</string>
     <string name="sp_muted">Muted</string>
@@ -455,7 +455,7 @@
     <string name="sp_xiaomi_notice">Xiaomi device detected. Enabling both of these is highly recommended.</string>
     <string name="sp_wellbeing">Wellbeing</string>
     <string name="sp_daily_time_limit">Daily time limit</string>
-    <string name="sp_daily_time_limit_sub">Lock Koda after a set amount of listening per day</string>
+    <string name="sp_daily_time_limit_sub">Lock PN STREAM after a set amount of listening per day</string>
     <string name="sp_feedback">Feedback</string>
     <string name="sp_report_bug">Report a bug</string>
     <string name="sp_android_auto">Android Auto</string>
@@ -470,7 +470,7 @@
     <string name="ob_skip">Skip</string>
     <string name="ob_continue">Continue</string>
     <string name="ob_start_listening">Start listening</string>
-    <string name="ob_welcome_title">Welcome to Koda</string>
+    <string name="ob_welcome_title">Welcome to PN STREAM</string>
     <string name="ob_welcome_body">Music and videos, your local files, and a player that adapts to you. A few quick choices and you are in.</string>
     <string name="ob_feat_stream_title">Stream anything</string>
     <string name="ob_feat_stream_sub">Music and videos powered by YouTube Music</string>
@@ -483,7 +483,7 @@
     <string name="ob_scan_device_audio">Scan device audio</string>
     <string name="ob_scan_device_audio_sub">Show local songs across the app</string>
     <string name="ob_music_access">Music access</string>
-    <string name="ob_audio_access_allowed">Koda can read your audio library.</string>
+    <string name="ob_audio_access_allowed">PN STREAM can read your audio library.</string>
     <string name="ob_audio_access_needed">Needed to find songs on this device.</string>
     <string name="ob_allow">Allow</string>
     <string name="ob_hint_only_audio">Only your audio files are read. Nothing leaves the device.</string>
@@ -503,7 +503,7 @@
     <string name="ob_shorts_sub">Show a Home shelf and use the vertical swipe player</string>
     <string name="ob_shorts_warning">Endless short-form feeds are designed to keep you scrolling. With Shorts off, they stay out of Home and open in the standard video player elsewhere.</string>
     <string name="ob_page_look_and_feel">Look and feel</string>
-    <string name="ob_look_and_feel_body">Koda uses Material You dynamic color. Choose how it should behave on this device.</string>
+    <string name="ob_look_and_feel_body">PN STREAM starts on its own purple palette and can follow your wallpaper instead. Choose how it should behave on this device.</string>
     <string name="theme_system">System</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_light">Light</string>
@@ -537,9 +537,9 @@
     <string name="ob_high_compat_scan">High compatibility scan</string>
     <string name="ob_high_compat_scan_sub">Only for devices that hide music from the system index, like some HyperOS builds</string>
     <string name="ob_page_daily_limit">Daily time limit</string>
-    <string name="ob_page_daily_limit_body">Completely optional, and off by default. Decide how much Koda you get each day - when it\'s used up, the app locks until midnight.</string>
+    <string name="ob_page_daily_limit_body">Completely optional, and off by default. Decide how much PN STREAM you get each day - when it\'s used up, the app locks until midnight.</string>
     <string name="ob_limit_my_listening">Limit my listening</string>
-    <string name="ob_limit_my_listening_sub">Locks Koda once today\'s budget runs out</string>
+    <string name="ob_limit_my_listening_sub">Locks PN STREAM once today\'s budget runs out</string>
     <string name="ob_every_day">Every day:</string>
     <string name="ob_hint_weekday_hours">Different hours per weekday can be set later in Settings > Advanced.</string>
     <string name="cd_granted">Granted</string>
@@ -551,7 +551,7 @@
     <string name="vh_youre_offline">You\'re offline</string>
     <string name="vh_removed_from_history">Removed from watch history</string>
     <string name="vh_clear_history">Clear watch history</string>
-    <string name="vh_clear_history_body">This empties Koda\'s watch history on this device. It does not delete anything from your YouTube account.</string>
+    <string name="vh_clear_history_body">This empties PN STREAM\'s watch history on this device. It does not delete anything from your YouTube account.</string>
     <string name="vh_clear_history_confirm">Clear</string>
     <string name="vh_no_videos_found">No videos found</string>
     <string name="vh_downloaded_hint">Downloaded videos will appear here</string>
@@ -699,7 +699,7 @@
 
     <!-- Backup and restore -->
     <string name="bk_write_failed">That file could not be written. Pick another folder and try again.</string>
-    <string name="bk_read_failed">That file could not be read as a Koda backup.</string>
+    <string name="bk_read_failed">That file could not be read as a PN STREAM backup.</string>
     <string name="bk_this_install">This install</string>
     <string name="bk_create">Create a backup</string>
     <string name="bk_create_sub">Write everything to one file you can keep anywhere</string>
@@ -714,7 +714,7 @@
     <string name="bk_hold_6">Every setting in both modes, from palette and player style to per-network quality</string>
     <string name="bk_not_holds">What it does not</string>
     <string name="bk_not_1">Your Google sign-in. Accounts come back by name and ask to be signed into again, so the file is safe to keep in cloud storage or mail to yourself.</string>
-    <string name="bk_not_2">Downloaded audio and video. Those files live in Downloads/Koda and survive an uninstall on their own; putting them in here would make the backup gigabytes.</string>
+    <string name="bk_not_2">Downloaded audio and video. Those files live in Downloads/PN STREAM and survive an uninstall on their own; putting them in here would make the backup gigabytes.</string>
     <string name="bk_not_3">Cached playback media, which rebuilds itself as you listen and watch.</string>
     <string name="bk_writing">Writing your backup</string>
     <string name="bk_reading">Reading that file</string>
@@ -723,10 +723,10 @@
     <string name="bk_confirm_title">Restore this backup?</string>
     <string name="bk_empty_warn">This backup is empty. Restoring it would clear what is on this device and put nothing back.</string>
     <string name="bk_replace_warn">Everything listed above replaces what is on this device. Playlists, liked songs, stats, history and settings that are here now and not in the backup will be gone.</string>
-    <string name="bk_restarts">Koda restarts when this finishes.</string>
+    <string name="bk_restarts">PN STREAM restarts when this finishes.</string>
     <string name="bk_replace_restore">Replace and restore</string>
     <string name="bk_restored">Restored</string>
-    <string name="bk_restart_needed">Koda needs to restart to load everything back.</string>
+    <string name="bk_restart_needed">PN STREAM needs to restart to load everything back.</string>
     <string name="bk_sign_in_again">Open Settings, Account when it comes back to sign in again.</string>
     <string name="bk_restart_now">Restart now</string>
     <string name="bk_failed_title">That didn\'t work</string>
@@ -749,10 +749,10 @@
     <string name="us_view_release">View Release on GitHub</string>
     <string name="us_all_variants">All Variants</string>
     <string name="us_all_good">All Good!</string>
-    <string name="us_latest_body">You\'re running the latest version of Koda.</string>
+    <string name="us_latest_body">You\'re running the latest version of PN STREAM.</string>
     <string name="us_couldnt_check">Couldn\'t Check for Updates</string>
     <string name="us_check_again">Check again</string>
-    <string name="us_installed_visible_while_checking">Your installed build stays available while Koda checks GitHub.</string>
+    <string name="us_installed_visible_while_checking">Your installed build stays available while PN STREAM checks GitHub.</string>
     <string name="us_check_failed_body">Your installed app is unaffected. You can retry whenever you are online.</string>
     <string name="us_installed_version">Installed %1$s</string>
     <string name="us_available_version">Available %1$s</string>
@@ -771,7 +771,7 @@
     <string name="us_release_name">Release</string>
     <string name="us_notes_on_github">Release notes are available on GitHub.</string>
     <string name="us_recommended">Recommended</string>
-    <string name="us_local_only_hero">Koda is not contacting GitHub.</string>
+    <string name="us_local_only_hero">PN STREAM is not contacting GitHub.</string>
     <string name="us_local_only_body">Your installed build is listed above and needs no connection. Turn Local only off in Settings to see the latest release.</string>
     <string name="us_handoff_started">Download opened</string>
     <string name="us_handoff_started_body">%1$s is downloading in your browser. Android will ask you to install it when it finishes.</string>
@@ -807,14 +807,14 @@
     <string name="al_todays_listening">That\'s today\'s listening</string>
     <string name="al_youve_had">You\'ve had </string>
     <string name="al_resets_midnight">Resets every night at midnight</string>
-    <string name="tl_locked_until_midnight">Koda is locked until midnight</string>
-    <string name="tl_locks_when_budget">Koda locks when the day\'s budget runs out</string>
-    <string name="tl_off_subtitle">Off - Koda is always unlocked</string>
+    <string name="tl_locked_until_midnight">PN STREAM is locked until midnight</string>
+    <string name="tl_locks_when_budget">PN STREAM locks when the day\'s budget runs out</string>
+    <string name="tl_off_subtitle">Off - PN STREAM is always unlocked</string>
     <string name="tl_enable">Enable daily time limit</string>
-    <string name="tl_enable_sub">Locks all of Koda once today\'s budget is used</string>
+    <string name="tl_enable_sub">Locks all of PN STREAM once today\'s budget is used</string>
     <string name="tl_quick_set">Quick set - same budget every day</string>
     <string name="tl_per_day">Per-day budgets</string>
-    <string name="tl_counts_note">Counts only time Koda is open on screen, and resets at midnight. Setting a day to Unlimited leaves it untracked.</string>
+    <string name="tl_counts_note">Counts only time PN STREAM is open on screen, and resets at midnight. Setting a day to Unlimited leaves it untracked.</string>
     <string name="tl_tracking_off">Tracking off</string>
     <string name="tl_unlimited_today">Unlimited today - no budget set</string>
     <string name="tl_turn_on_to_track">Turn on the limit below to start tracking</string>
@@ -921,7 +921,7 @@
     <string name="dv_many_videos">%1$d videos</string>
     <string name="dv_no_videos">No videos found on this device</string>
     <string name="dv_folder_empty">Nothing here any more</string>
-    <string name="dv_access_body">Play videos stored on your phone. Koda needs access to your video files.</string>
+    <string name="dv_access_body">Play videos stored on your phone. PN STREAM needs access to your video files.</string>
     <string name="dv_allow_access">Allow access</string>
     <string name="dv_partial_access">Showing only the videos you selected.</string>
     <string name="dv_select_more">Select more</string>
@@ -979,7 +979,7 @@
     <string name="sm_empty_body">Import a list from another app, copy your YouTube account, or just tap Subscribe on any channel.</string>
     <string name="sm_import_failed">Import failed</string>
     <string name="sm_import_finished">Import finished</string>
-    <string name="sm_foreign_skipped">Channels from BiliBili, NicoNico and the like were skipped - Koda only plays YouTube.</string>
+    <string name="sm_foreign_skipped">Channels from BiliBili, NicoNico and the like were skipped - PN STREAM only plays YouTube.</string>
 
     <!-- Player styles / home styles -->
     <string name="ps_style_classic">Classic</string>
@@ -1017,7 +1017,7 @@
     <string name="hvm_subs_feed_rate_limited_soon">YouTube is limiting requests from this network. Try again in a moment.</string>
     <string name="hvm_channel_feed_error">Couldn\'t load uploads from %1$s. Pull to try again.</string>
     <string name="hvm_import_empty">That file was empty or could not be opened.</string>
-    <string name="hvm_import_foreign">That file only had channels from services Koda can\'t play.</string>
+    <string name="hvm_import_foreign">That file only had channels from services PN STREAM can\'t play.</string>
     <string name="hvm_import_no_channels">Couldn\'t find any channels in that file.</string>
     <string name="hvm_import_read">Couldn\'t read that file.</string>
     <string name="hvm_copy_empty">Your account has no subscriptions to copy.</string>
@@ -1084,12 +1084,12 @@
     <string name="lib_saved_to_library">Saved to your library</string>
     <string name="lib_copy_editable">Save as editable copy</string>
     <string name="lib_copy_editable_done">Copied to your library. Edit it there.</string>
-    <string name="lib_hide_playlist">Hide from Koda</string>
+    <string name="lib_hide_playlist">Hide from PN STREAM</string>
     <string name="lib_hidden_playlists">Hidden playlists</string>
     <string name="lib_hidden_count">%1$d hidden</string>
     <string name="lib_unhide">Unhide</string>
-    <string name="lib_hidden_explainer">These stay on your account. Koda just stops listing them.</string>
-    <string name="lib_playlist_hidden">Hidden from Koda</string>
+    <string name="lib_hidden_explainer">These stay on your account. PN STREAM just stops listing them.</string>
+    <string name="lib_playlist_hidden">Hidden from PN STREAM</string>
     <string name="lib_removed_from_library">Removed from your library</string>
     <string name="lib_load_failed_title">Couldn\'t load tracks</string>
     <string name="lib_load_failed_body">This playlist came back empty. Check your connection and try again.</string>

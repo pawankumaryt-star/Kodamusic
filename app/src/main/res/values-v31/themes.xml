@@ -3,12 +3,14 @@
 
     <style name="Theme.IvorMusic" parent="android:Theme.Material.Light.NoActionBar" />
 
-    <!-- Splash Screen Theme (Android 12+) — uses Material You dynamic color -->
+    <!-- Splash Screen Theme (Android 12+) -->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <!-- Dynamic wallpaper-derived dark background (neutral shade 900) -->
-        <item name="windowSplashScreenBackground">@android:color/system_neutral1_900</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash</item>
-        <item name="windowSplashScreenAnimationDuration">800</item>
+        <!-- The badge artwork is drawn on black, so the splash field is that same
+             black: the disc then has no visible edge and the mark reads as the
+             glow it is. A wallpaper-derived field can make a purple mark
+             unreadable. -->
+        <item name="windowSplashScreenBackground">@color/black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/pn_splash_logo</item>
         <item name="postSplashScreenTheme">@style/Theme.IvorMusic</item>
     </style>
 </resources>

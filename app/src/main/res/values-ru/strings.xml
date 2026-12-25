@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Koda</string>
+    <string name="app_name">PN STREAM</string>
     <string name="now_playing_channel_name">Сейчас играет</string>
     <string name="video_playback_channel_name">Воспроизведение видео</string>
 
@@ -38,7 +38,7 @@
     <string name="local_only_video_library_subtitle">Видеомедиатеке нужен интернет. Отключите режим «Только локально» в настройках, чтобы увидеть её.</string>
     <string name="local_only_update_subtitle">Проверке обновлений нужен интернет. Отключите режим «Только локально» в настройках, чтобы проверить обновления.</string>
 
-    <string name="crash_dialog_title">В прошлый раз Koda аварийно завершился</string>
+    <string name="crash_dialog_title">В прошлый раз PN STREAM аварийно завершился</string>
     <string name="crash_dialog_message">В прошлом сеансе что-то пошло не так. Вы можете отправить отчёт об ошибке с подробностями — ничего не покинет ваше устройство, если вы сами не решите поделиться.</string>
     <string name="crash_dialog_view_report">Посмотреть и отправить</string>
     <string name="crash_dialog_not_now">Не сейчас</string>

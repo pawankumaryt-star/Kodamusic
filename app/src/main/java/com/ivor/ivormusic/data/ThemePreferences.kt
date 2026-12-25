@@ -384,8 +384,12 @@ class ThemePreferences(context: Context) {
         private const val KEY_AMOLED_THEME = "amoled_theme"
         private const val KEY_COLOR_PALETTE = "color_palette"
         private const val KEY_PALETTE_STYLE = "palette_style"
-        /** Default palette id: wallpaper-based dynamic color (Android 12+). */
-        const val DEFAULT_COLOR_PALETTE = "dynamic"
+        /**
+         * Default palette id. PN STREAM's own deep purple rather than
+         * wallpaper-based dynamic color, so a fresh install opens in the
+         * brand's dark/purple look; "dynamic" stays selectable in Appearance.
+         */
+        const val DEFAULT_COLOR_PALETTE = "plum"
         private const val KEY_LOAD_LOCAL_SONGS = "load_local_songs"
         /** One-shot marker for [migrateLoadLocalSongsDefault]. */
         private const val KEY_LOAD_LOCAL_SONGS_DEFAULT_MIGRATED =
@@ -754,7 +758,9 @@ class ThemePreferences(context: Context) {
             return if (oldDarkMode) ThemeMode.DARK else ThemeMode.LIGHT
         }
         
-        return ThemeMode.SYSTEM
+        // PN STREAM's identity is the dark/purple look; Light and System stay
+        // selectable in Appearance for anyone who prefers them.
+        return ThemeMode.DARK
     }
 
     /**
@@ -876,8 +882,13 @@ class ThemePreferences(context: Context) {
     /**
      * Get the stored video mode preference. Defaults to false (Music mode).
      */
+    /**
+     * Video mode is PN STREAM's primary surface, so an install that has never
+     * stored a choice opens there. Anyone who has switched to music mode has
+     * the key written and keeps that choice.
+     */
     private fun getVideoModePreference(): Boolean {
-        return prefs.getBoolean(KEY_VIDEO_MODE, false)
+        return prefs.getBoolean(KEY_VIDEO_MODE, true)
     }
     
     /**

@@ -4,7 +4,7 @@
     media notification. Both surfaces render a silhouette from the alpha
     channel, so this is a solid white shape on transparent.
 
-    Koda draws its own rather than using android.R.drawable.ic_media_play:
+    PN STREAM draws its own rather than using android.R.drawable.ic_media_play:
     the platform set is the 2011 Holo artwork, which sits badly next to the
     seek-10 pair below it in the same control row.
 -->
