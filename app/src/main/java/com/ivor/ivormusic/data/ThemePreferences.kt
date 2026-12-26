@@ -758,9 +758,9 @@ class ThemePreferences(context: Context) {
             return if (oldDarkMode) ThemeMode.DARK else ThemeMode.LIGHT
         }
         
-        // PN STREAM's identity is the dark/purple look; Light and System stay
+        // PN STREAM opens on the clean white look; Dark, AMOLED and System stay
         // selectable in Appearance for anyone who prefers them.
-        return ThemeMode.DARK
+        return ThemeMode.LIGHT
     }
 
     /**

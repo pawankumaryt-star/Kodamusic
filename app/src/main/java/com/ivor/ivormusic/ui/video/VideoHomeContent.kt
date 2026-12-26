@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.NotInterested
 import androidx.compose.material.icons.rounded.PlayCircle
@@ -431,58 +432,83 @@ internal fun VideoTopBarSection(
     val surfaceColor = MaterialTheme.colorScheme.surfaceContainer
     val iconColor = MaterialTheme.colorScheme.onSurface
     val containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    
+
     val userAvatar by viewModel.userAvatar.collectAsState()
     val downloadingIds by viewModel.downloadingIds.collectAsState()
-    
-    Row(
+
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Profile avatar
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(surfaceColor)
-                .clickable(onClick = onProfileClick),
-            contentAlignment = Alignment.Center
+        // Brand row: the wordmark on the left, identity on the right. The
+        // controls move to the row below so the badge fits on a narrow phone.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            if (userAvatar != null) {
-                AsyncImage(
-                    model = userAvatar,
-                    contentDescription = stringResource(R.string.cd_profile),
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop
+            com.ivor.ivormusic.ui.components.PnStreamBrandMark()
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Video mode carried no incognito indicator at all, so the one
+                // mode where somebody is most likely to want history paused was
+                // the one that never said it was. Compact here: this bar already
+                // holds four controls and the mode toggle.
+                com.ivor.ivormusic.ui.components.IncognitoIndicator(
+                    onClick = onProfileClick,
+                    compact = true
                 )
-            } else {
-                Icon(
-                    imageVector = Icons.Default.Person,
-                    contentDescription = stringResource(R.string.cd_profile),
-                    tint = iconColor,
-                    modifier = Modifier.size(26.dp)
-                )
+
+                // Profile avatar
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(surfaceColor)
+                        .clickable(onClick = onProfileClick),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (userAvatar != null) {
+                        AsyncImage(
+                            model = userAvatar,
+                            contentDescription = stringResource(R.string.cd_profile),
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Crop
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.Person,
+                            contentDescription = stringResource(R.string.cd_profile),
+                            tint = iconColor,
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
+                }
             }
         }
 
-        // Video mode carried no incognito indicator at all, so the one mode
-        // where somebody is most likely to want history paused was the one
-        // that never said it was. Compact here: this bar already holds four
-        // controls and the mode toggle, and a labelled chip would push them.
-        com.ivor.ivormusic.ui.components.IncognitoIndicator(
-            onClick = onProfileClick,
-            modifier = Modifier.padding(start = 10.dp),
-            compact = true
-        )
-
-        // Right side icons
+        // Action row: the mode switch anchored at the left edge so it stays put
+        // when the home content swaps between modes. Can be hidden from Settings
+        // (Home Screen Mode Toggle).
         Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            if (showModeToggle) {
+                MusicVideoToggle(
+                    videoMode = videoMode,
+                    onVideoModeChange = onVideoModeToggle,
+                    state = modeToggleState
+                )
+            }
+            Spacer(modifier = Modifier.weight(1f))
+
             // Notifications Button
             if (showNotifications) IconButton(
                 onClick = onNotificationsClick,
@@ -528,7 +554,7 @@ internal fun VideoTopBarSection(
                     )
                 }
             }
-            
+
             IconButton(
                 onClick = onSettingsClick,
                 shapes = IconButtonDefaults.shapes(),
@@ -542,17 +568,6 @@ internal fun VideoTopBarSection(
                     imageVector = Icons.Default.Settings,
                     contentDescription = stringResource(R.string.cd_settings),
                     modifier = Modifier.size(22.dp)
-                )
-            }
-
-            // Music/Video mode switch, anchored in the corner so it stays put
-            // when the home content swaps between modes. Can be hidden from
-            // Settings (Home Screen Mode Toggle).
-            if (showModeToggle) {
-                MusicVideoToggle(
-                    videoMode = videoMode,
-                    onVideoModeChange = onVideoModeToggle,
-                    state = modeToggleState
                 )
             }
         }
@@ -684,165 +699,156 @@ fun VideoCard(
 ) {
     val textColor = MaterialTheme.colorScheme.onBackground
     val secondaryTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val cardShape = RoundedCornerShape(16.dp)
     // A collab card opens the list of credited channels rather than guessing
     // one; an ordinary card navigates as before. See videoChannelTap.
     val openChannel = videoChannelTap(video, onOpenChannel)
 
-    Surface(
-        // Clip before the click handler - Surface applies its own clip downstream of
-        // the caller's modifier, so a ripple registered above it spills into square
-        // corners on tap and long-press
+    // Flat, like YouTube's own feed: the picture is the card and the text sits
+    // on the page underneath it, so a list of these reads as a feed rather than
+    // as a stack of tiles.
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(cardShape)
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
-        shape = cardShape,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        tonalElevation = 1.dp
+            .clip(RoundedCornerShape(12.dp))
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
     ) {
-        Column {
-            // Thumbnail with duration overlay
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 9f)
-                    .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
-            ) {
-                VideoThumbnail(
-                    video = video,
-                    modifier = Modifier.fillMaxSize()
-                )
+        // Thumbnail with duration overlay
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(16f / 9f)
+                .clip(RoundedCornerShape(12.dp))
+        ) {
+            VideoThumbnail(
+                video = video,
+                modifier = Modifier.fillMaxSize()
+            )
 
-                // Gradient overlay at bottom for duration
-                Box(
+            // Duration badge (skip entirely when the duration is unknown)
+            if (!video.isLive && video.duration > 0) {
+                Surface(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .align(Alignment.BottomCenter)
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))
-                            )
-                        )
-                )
-                
-                // Duration badge (skip entirely when the duration is unknown)
-                if (!video.isLive && video.duration > 0) {
-                    Surface(
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(8.dp),
-                        shape = RoundedCornerShape(4.dp),
-                        color = Color.Black.copy(alpha = 0.8f)
-                    ) {
-                        Text(
-                            text = video.formattedDuration,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Medium,
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                        )
-                    }
-                } else if (video.isLive) {
-                    // Live badge
-                    Surface(
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(8.dp),
-                        shape = RoundedCornerShape(4.dp),
-                        color = Color(0xFFFF0000)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.badge_live),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                        )
-                    }
+                        .align(Alignment.BottomEnd)
+                        .padding(8.dp),
+                    shape = RoundedCornerShape(6.dp),
+                    color = Color.Black.copy(alpha = 0.78f)
+                ) {
+                    Text(
+                        text = video.formattedDuration,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Medium,
+                        color = Color.White,
+                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                    )
+                }
+            } else if (video.isLive) {
+                // Live badge
+                Surface(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(8.dp),
+                    shape = RoundedCornerShape(6.dp),
+                    color = Color(0xFFFF0000)
+                ) {
+                    Text(
+                        text = stringResource(R.string.badge_live),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                    )
                 }
             }
-            
-            // Video info
-            Row(
+        }
+
+        // Video info
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Channel avatar
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                // Channel avatar
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .then(
-                            if (openChannel != null) {
-                                Modifier.clickable(
-                                    onClickLabel = "Open ${video.channelName} channel",
-                                    onClick = openChannel
-                                )
-                            } else {
-                                Modifier
-                            }
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (!video.channelIconUrl.isNullOrBlank()) {
-                            AsyncImage(
-                                model = video.channelIconUrl,
-                                contentDescription = "${video.channelName} channel",
-                                modifier = Modifier.fillMaxSize(),
-                                contentScale = ContentScale.Crop
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .then(
+                        if (openChannel != null) {
+                            Modifier.clickable(
+                                onClickLabel = "Open ${video.channelName} channel",
+                                onClick = openChannel
                             )
                         } else {
-                            Text(
-                                text = video.channelName.take(1).uppercase(),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            Modifier
                         }
-                    }
-                }
-                
-                Column(modifier = Modifier.weight(1f)) {
-                    // Video title
-                    Text(
-                        text = video.title,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = textColor,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                if (!video.channelIconUrl.isNullOrBlank()) {
+                    AsyncImage(
+                        model = video.channelIconUrl,
+                        contentDescription = "${video.channelName} channel",
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
                     )
-                    
-                    Spacer(modifier = Modifier.height(4.dp))
-                    
-                    // Channel name, views, date
+                } else {
                     Text(
-                        text = buildString {
-                            append(video.channelName)
-                            if (video.viewCount.isNotEmpty()) {
-                                append(" • ")
-                                append(video.viewCount)
-                            }
-                            if (!video.uploadedDate.isNullOrEmpty()) {
-                                append(" • ")
-                                append(video.uploadedDate)
-                            }
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = secondaryTextColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        text = video.channelName.take(1).uppercase(),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Column(modifier = Modifier.weight(1f)) {
+                // Video title
+                Text(
+                    text = video.title,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = textColor,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                Spacer(modifier = Modifier.height(3.dp))
+
+                // Channel name, views, date
+                Text(
+                    text = buildString {
+                        append(video.channelName)
+                        if (video.viewCount.isNotEmpty()) {
+                            append(" • ")
+                            append(video.viewCount)
+                        }
+                        if (!video.uploadedDate.isNullOrEmpty()) {
+                            append(" • ")
+                            append(video.uploadedDate)
+                        }
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = secondaryTextColor,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            // The overflow opens the same sheet the long-press does, so the menu
+            // is reachable without knowing the gesture. Drawn only where a
+            // caller actually offers one.
+            if (onLongClick != null) {
+                IconButton(
+                    onClick = onLongClick,
+                    modifier = Modifier.size(28.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.MoreVert,
+                        contentDescription = stringResource(R.string.cd_more_options),
+                        tint = secondaryTextColor,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
