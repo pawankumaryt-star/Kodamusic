@@ -22,3 +22,6 @@ keystore/
 
 # Kotlin build session data
 .kotlin/
+
+# APKs dropped into the preview drop zone are local test builds, never source
+preview/apk/*.apk
