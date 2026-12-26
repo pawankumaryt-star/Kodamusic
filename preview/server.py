@@ -397,6 +397,26 @@ DEBUG_NOTE = (
     "<code>com.ivor.ivormusic.debug</code>, beside the release app.</p>\n"
 )
 
+# Dropped beside a release APK that was packaged here rather than published by
+# CI. Its signature is a development key, which is the one thing a downloader
+# has to know before installing: an official release will not install over it.
+LOCAL_MARKER = Path("/apk/.local-build")
+
+LOCAL_NOTE = (
+    '    <p class="foot">Release build, minified. Signed with a development key '
+    "for this preview, so install it fresh; official releases are signed by CI "
+    "and will need this one removed first.</p>\n"
+)
+
+
+def build_note(apk):
+    name = apk.name.lower()
+    if "debug" in name:
+        return DEBUG_NOTE
+    if LOCAL_MARKER.is_file():
+        return LOCAL_NOTE
+    return ""
+
 EMPTY_BODY = Template(
     """    <div class="chip idle">No APK published yet</div>
     <p class="empty">This fork has no build to hand out yet. Packaging happens in CI: push a version tag and the release APK appears here on its own.</p>
@@ -433,7 +453,7 @@ def render_page(handler):
             size=human_size(stat.st_size),
             sha=sha256_of(apk),
             direct_url=f"{public_base(handler)}/download/apk",
-            note=DEBUG_NOTE if "debug" in apk.name.lower() else "",
+            note=build_note(apk),
         )
     return PAGE.safe_substitute(body=body)
 

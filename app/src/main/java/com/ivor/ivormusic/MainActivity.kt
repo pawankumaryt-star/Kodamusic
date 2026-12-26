@@ -70,7 +70,6 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import com.ivor.ivormusic.ui.onboarding.OnboardingScreen
 import com.ivor.ivormusic.ui.video.enterPipMode
 import com.ivor.ivormusic.ui.share.PendingSharedLink
 import com.ivor.ivormusic.ui.share.SharedLinkHandler
@@ -206,7 +205,6 @@ class MainActivity : ComponentActivity() {
             val manualScanEnabled by themeViewModel.manualScanEnabled.collectAsState()
             val privateDownloadsEnabled by
                 themeViewModel.privateDownloadsEnabled.collectAsState()
-            val onboardingCompleted by themeViewModel.onboardingCompleted.collectAsState()
             val localOnlyMode by themeViewModel.localOnlyMode.collectAsState()
             
             val cacheEnabled by themeViewModel.cacheEnabled.collectAsState()
@@ -372,8 +370,6 @@ class MainActivity : ComponentActivity() {
                         uploadNotificationsEnabled = uploadNotificationsEnabled,
                         onUploadNotificationsToggle =
                             { themeViewModel.setUploadNotificationsEnabled(it) },
-                        onboardingCompleted = onboardingCompleted,
-                        onOnboardingCompleted = { themeViewModel.setOnboardingCompleted(it) },
                         localOnlyMode = localOnlyMode,
                         onLocalOnlyModeToggle = { themeViewModel.setLocalOnlyMode(it) }
                     )
@@ -649,8 +645,6 @@ fun MusicApp(
     onManualScanEnabledToggle: (Boolean) -> Unit,
     privateDownloadsEnabled: Boolean,
     onPrivateDownloadsEnabledToggle: (Boolean) -> Unit,
-    onboardingCompleted: Boolean,
-    onOnboardingCompleted: (Boolean) -> Unit,
     localOnlyMode: Boolean,
     onLocalOnlyModeToggle: (Boolean) -> Unit
 ) {
@@ -829,7 +823,7 @@ fun MusicApp(
     // or start a new video inside the tiny window.
     SharedLinkHandler(
         pendingLink = pendingSharedLink,
-        enabled = onboardingCompleted && !isInPipMode,
+        enabled = !isInPipMode,
         localOnlyMode = localOnlyMode,
         homeViewModel = homeViewModel,
         playerViewModel = playerViewModel,
@@ -849,7 +843,7 @@ fun MusicApp(
         // A file hand-off is an explicit "play this now", and the window it
         // would replace is the one still playing the previous video - holding
         // it until PiP happens to end is what left the two fighting.
-        enabled = onboardingCompleted,
+        enabled = true,
         videoPlayerViewModel = videoPlayerViewModel,
         onNavigateHome = {
             navController.navigate("home") {
@@ -880,40 +874,8 @@ fun MusicApp(
     ) {
         NavHost(
             navController = navController,
-            startDestination = if (onboardingCompleted) "home" else "onboarding"
+            startDestination = "home"
         ) {
-            composable("onboarding") {
-                OnboardingScreen(
-                    currentThemeMode = currentThemeMode,
-                    onThemeModeChange = onThemeModeChange,
-                    loadLocalSongs = loadLocalSongs,
-                    onLoadLocalSongsToggle = onLoadLocalSongsToggle,
-                    ambientBackground = ambientBackground,
-                    onAmbientBackgroundToggle = onAmbientBackgroundToggle,
-                    videoMode = videoMode,
-                    onVideoModeToggle = switchPlaybackMode,
-                    homeModeToggleEnabled = homeModeToggleEnabled,
-                    onHomeModeToggleEnabledChange = onHomeModeToggleEnabledChange,
-                    shortsEnabled = shortsEnabled,
-                    onShortsEnabledToggle = onShortsEnabledToggle,
-                    spotlightHome = spotlightHome,
-                    onSpotlightHomeChange = onSpotlightHomeToggle,
-                    playerStyle = playerStyle,
-                    onPlayerStyleChange = onPlayerStyleChange,
-                    crossfadeEnabled = crossfadeEnabled,
-                    onCrossfadeEnabledToggle = onCrossfadeEnabledToggle,
-                    manualScanEnabled = manualScanEnabled,
-                    onManualScanEnabledToggle = onManualScanEnabledToggle,
-                    onFinish = {
-                        onOnboardingCompleted(true)
-                        navController.navigate("home") {
-                            popUpTo("onboarding") { inclusive = true }
-                            launchSingleTop = true
-                        }
-                    }
-                )
-            }
-
             composable("home") {
                 HomeScreen(
                     onSongClick = { song ->
@@ -1358,26 +1320,23 @@ fun MusicApp(
 
         // Offer to report the crash from the previous run. Read once per
         // composition of MusicApp (an activity recreation re-reads the file,
-        // but either answer has deleted it by then). Only after onboarding -
-        // a crash during first-run setup would otherwise interrupt it again.
-        if (onboardingCompleted) {
-            var showCrashPrompt by remember {
-                mutableStateOf(
-                    com.ivor.ivormusic.data.CrashReporter.shouldPromptForPendingCrash(context)
-                )
-            }
-            if (showCrashPrompt) {
-                CrashReportPrompt(
-                    onViewReport = {
-                        showCrashPrompt = false
-                        navController.navigate("report")
-                    },
-                    onDismiss = {
-                        showCrashPrompt = false
-                        com.ivor.ivormusic.data.CrashReporter.dismissPendingCrashPrompt(context)
-                    }
-                )
-            }
+        // but either answer has deleted it by then).
+        var showCrashPrompt by remember {
+            mutableStateOf(
+                com.ivor.ivormusic.data.CrashReporter.shouldPromptForPendingCrash(context)
+            )
+        }
+        if (showCrashPrompt) {
+            CrashReportPrompt(
+                onViewReport = {
+                    showCrashPrompt = false
+                    navController.navigate("report")
+                },
+                onDismiss = {
+                    showCrashPrompt = false
+                    com.ivor.ivormusic.data.CrashReporter.dismissPendingCrashPrompt(context)
+                }
+            )
         }
 
         // The daily time limit's enforcement surface, last in the stack so it

@@ -41,14 +41,34 @@ yet - that is a state, not a failure.
 Android SDK and the project rule is that local work stops at
 `./gradlew compileDebugKotlin`.
 
-The APK currently in the `apk-cache` volume was built once by hand in this
-sandbox (`./gradlew assembleDebug` in a throwaway JDK container with the Android
-SDK installed), because the repository had no release to serve and the page
-needs a real file to hand out. It is the debug variant: signed with the debug
-key, `versionName` suffixed `-debug`, and installed as
-`com.ivor.ivormusic.debug` beside the release app. The page labels it as such.
-Nothing in the repository depends on that build, and it is never committed -
-`app/build/` is already ignored by `app/.gitignore`.
+The APK currently in the `apk-cache` volume is `PN-STREAM-5.0.apk`, the
+**minified universal release** built by hand in this sandbox because the
+repository has no published release to serve and the page needs a real file to
+hand out. It is 6.9 MB, against 102 MB for the debug build that used to sit
+there: a debug APK carries Compose tooling and unminified DEX, so it is not a
+size measurement for this app (see `CLAUDE.md` §17).
+
+It is signed with a **development key generated in the sandbox** (`keystore/`,
+gitignored), not the CI release key, and an empty marker file `.local-build`
+beside it is what makes the page say so. Android will not install an official
+release over it - remove the app first. Nothing in the repository depends on
+that build, and it is never committed: `app/build/` and `keystore/` are both
+gitignored.
+
+To rebuild it the same way, run the release build in a throwaway JDK container
+with the Android SDK and the Gradle cache mounted, because the sandbox host has
+no JDK:
+
+```
+docker run --rm -v "$PWD":/app -v android-sdk:/sdk -v gradle-cache:/root/.gradle \
+  -w /app -e ANDROID_HOME=/sdk -e ANDROID_SDK_ROOT=/sdk \
+  -e KEYSTORE_PASSWORD=previewbuild -e KEY_ALIAS=pnstream -e KEY_PASSWORD=previewbuild \
+  eclipse-temurin:21-jdk ./gradlew assembleRelease
+```
+
+Then copy `app/build/outputs/apk/release/app-universal-release.apk` into the
+`apk-cache` volume as `PN-STREAM-<version>.apk`, `touch` `.local-build` next to
+it, and delete any older APK there (the newest file wins).
 
 ## Sandbox notes
 
