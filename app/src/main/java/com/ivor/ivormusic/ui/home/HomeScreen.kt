@@ -150,11 +150,11 @@ import com.ivor.ivormusic.data.UpdateRepository
 import com.ivor.ivormusic.data.UpdateResult
 
 /**
- * Height of the video top bar when the shell draws it: a 44dp control row with
- * 16dp above and below. Kept beside the padding that reserves room for it, so
- * the two cannot drift apart.
+ * Height of the video top bar when the shell draws it: a 44dp brand row, an 8dp
+ * gap and a 44dp control row, with 10dp above and below. Kept beside the
+ * padding that reserves room for it, so the two cannot drift apart.
  */
-private val VIDEO_SHELL_TOP_BAR_HEIGHT = 76.dp
+private val VIDEO_SHELL_TOP_BAR_HEIGHT = 116.dp
 
 /** Gap the mini player keeps above the system navigation bar once the floating toolbar is gone. */
 private val MINI_PLAYER_RESTING_GAP = 16.dp
@@ -1565,87 +1565,117 @@ fun TopBarSection(
 
     val userAvatar by viewModel.userAvatar.collectAsState()
     val downloadingIds by viewModel.downloadingIds.collectAsState()
-    
-    Row(
+
+    val haptics = com.ivor.ivormusic.util.rememberKodaHaptics()
+    val accountSwitcher = remember(context) {
+        com.ivor.ivormusic.data.AccountSwitcher(context)
+    }
+    val isSwitching by accountSwitcher.switching.collectAsState()
+
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Profile avatar. Tap opens the switcher; long-press flips straight
-        // back to the last profile, which is the whole point of a switcher for
-        // someone bouncing between two accounts.
-        val haptics = com.ivor.ivormusic.util.rememberKodaHaptics()
-        val accountSwitcher = remember(context) {
-            com.ivor.ivormusic.data.AccountSwitcher(context)
-        }
-        val isSwitching by accountSwitcher.switching.collectAsState()
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(surfaceColor)
-                .combinedClickable(
-                    onClick = onProfileClick,
-                    onLongClick = {
-                        // A long-press that does nothing reads as broken, so
-                        // this only fires when there is somewhere to go.
-                        if (accountSwitcher.quickSwitchTarget() != null) {
-                            haptics.performHapticFeedback(
-                                androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress
-                            )
-                            accountSwitcher.quickSwitch()
-                        }
-                    }
-                ),
-            contentAlignment = Alignment.Center
+        // Brand row: the wordmark owns the left edge, identity the right. The
+        // mode switch and the remaining actions live on the row below, which is
+        // what keeps this bar from overflowing a narrow phone once the badge is
+        // in it.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            if (userAvatar != null) {
-                AsyncImage(
-                    model = userAvatar,
-                    contentDescription = stringResource(R.string.cd_profile),
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop
-                )
-            } else {
-                Icon(
-                    imageVector = Icons.Default.Person,
-                    contentDescription = stringResource(R.string.cd_profile),
-                    tint = iconColor,
-                    modifier = Modifier.size(26.dp)
-                )
-            }
-            // Progress rides on the avatar rather than blocking the screen: the
-            // switch itself is instant, but the feeds behind it are refetching,
-            // and the status belongs where the user just tapped.
-            androidx.compose.animation.AnimatedVisibility(
-                visible = isSwitching,
-                enter = androidx.compose.animation.fadeIn(),
-                exit = androidx.compose.animation.fadeOut()
+            com.ivor.ivormusic.ui.components.PnStreamBrandMark()
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                CircularProgressIndicator(
-                    modifier = Modifier.fillMaxSize(),
-                    strokeWidth = 2.dp,
-                    color = MaterialTheme.colorScheme.primary
+                // Incognito rides beside the avatar because that is both where
+                // it was turned on and the one control on this bar that is about
+                // identity. Compact here: the brand row has no width for a
+                // labelled chip.
+                com.ivor.ivormusic.ui.components.IncognitoIndicator(
+                    onClick = onProfileClick,
+                    compact = true
                 )
+
+                // Profile avatar. Tap opens the switcher; long-press flips
+                // straight back to the last profile, which is the whole point of
+                // a switcher for someone bouncing between two accounts.
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(surfaceColor)
+                        .combinedClickable(
+                            onClick = onProfileClick,
+                            onLongClick = {
+                                // A long-press that does nothing reads as broken,
+                                // so this only fires when there is somewhere to
+                                // go.
+                                if (accountSwitcher.quickSwitchTarget() != null) {
+                                    haptics.performHapticFeedback(
+                                        androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress
+                                    )
+                                    accountSwitcher.quickSwitch()
+                                }
+                            }
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (userAvatar != null) {
+                        AsyncImage(
+                            model = userAvatar,
+                            contentDescription = stringResource(R.string.cd_profile),
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Crop
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.Person,
+                            contentDescription = stringResource(R.string.cd_profile),
+                            tint = iconColor,
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
+                    // Progress rides on the avatar rather than blocking the
+                    // screen: the switch itself is instant, but the feeds behind
+                    // it are refetching, and the status belongs where the user
+                    // just tapped.
+                    androidx.compose.animation.AnimatedVisibility(
+                        visible = isSwitching,
+                        enter = androidx.compose.animation.fadeIn(),
+                        exit = androidx.compose.animation.fadeOut()
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.fillMaxSize(),
+                            strokeWidth = 2.dp,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
             }
         }
 
-        // Incognito rides beside the avatar because that is both where it was
-        // turned on and the one control on this bar that is about identity.
-        // The chip itself lives in ui/components, since video mode's bar needs
-        // the same one.
-        com.ivor.ivormusic.ui.components.IncognitoIndicator(
-            onClick = onProfileClick,
-            modifier = Modifier.padding(start = 10.dp)
-        )
-        
-        // Right side icons with shape morphing
+        // Action row: the mode switch stays anchored at the left edge so it
+        // holds its place when the content swaps between modes.
         Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            if (showModeToggle) {
+                MusicVideoToggle(
+                    videoMode = videoMode,
+                    onVideoModeChange = onVideoModeToggle,
+                    state = modeToggleState
+                )
+            }
+            Spacer(modifier = Modifier.weight(1f))
+
             // Downloads Button with badge if downloading
             Box {
                 IconButton(
@@ -1675,7 +1705,7 @@ fun TopBarSection(
                     )
                 }
             }
-            
+
             IconButton(
                 onClick = onSettingsClick,
                 shapes = IconButtonDefaults.shapes(),
@@ -1689,17 +1719,6 @@ fun TopBarSection(
                     imageVector = Icons.Default.Settings,
                     contentDescription = stringResource(R.string.cd_settings),
                     modifier = Modifier.size(22.dp)
-                )
-            }
-
-            // Music/Video mode switch, anchored in the corner so it stays put
-            // when the home content swaps between modes. Can be hidden from
-            // Settings (Home Screen Mode Toggle).
-            if (showModeToggle) {
-                MusicVideoToggle(
-                    videoMode = videoMode,
-                    onVideoModeChange = onVideoModeToggle,
-                    state = modeToggleState
                 )
             }
         }

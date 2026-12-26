@@ -128,7 +128,26 @@ android {
             // Protobuf ships its schema sources for tooling; the generated
             // runtime messages in the APK do not read them.
             excludes += "/google/protobuf/*.proto"
+            // Packaging leftovers no code path reads. This app is handed out as
+            // a direct download rather than through a store, so every byte here
+            // is a byte off the file the user fetches.
+            excludes += listOf(
+                "META-INF/*.version",
+                "META-INF/*.kotlin_module",
+                "META-INF/AL2.0",
+                "META-INF/LGPL2.1",
+                "META-INF/DEPENDENCIES",
+                "META-INF/INDEX.LIST",
+                "DebugProbesKt.bin",
+            )
         }
+    }
+
+    // Play/App Store dependency blobs. Nothing reads them outside a store
+    // listing, and this build is distributed as an APK.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     testOptions {

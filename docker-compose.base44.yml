@@ -1,0 +1,40 @@
+name: pnstream-preview
+
+# The preview for an Android project: there is no web UI to serve, so the only
+# service here is the download page. The app itself is built by CI
+# (.github/workflows/build.yml), never in this container - see preview/README.md.
+
+services:
+  download:
+    image: python:3.12-slim
+    command: ["python3", "/srv/server.py"]
+    environment:
+      - PORT=3000
+      # The release the in-app updater reads (BuildConfig.GITHUB_REPO).
+      - GITHUB_REPO=PawanKumar0p/PN-STREAM
+      # Used only to print the shareable direct link; never hardcoded.
+      - PUBLIC_HOST_SUFFIX=${BASE44_PUBLIC_HOST_SUFFIX}
+      - BASE44_PREVIEW_MODE
+    ports:
+      - "3000:3000"
+    volumes:
+      # The server itself, live from the repo: an edit shows on the next request.
+      - "${BASE44_PROJECT_ROOT}/preview:/srv:ro"
+      # Version string and logo are read from the app source.
+      - "${BASE44_PROJECT_ROOT}:/src:ro"
+      # Fetched release APKs are cached here, outside the source tree.
+      - apk-cache:/apk
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/healthz', timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: on-failure
+
+volumes:
+  apk-cache:

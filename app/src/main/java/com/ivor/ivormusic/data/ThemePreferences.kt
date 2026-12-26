@@ -361,10 +361,10 @@ class ThemePreferences(context: Context) {
      * default alone would empty their library on update with no explanation.
      *
      * `onboarding_completed` is the signal for "this install existed before
-     * now", and it cannot be read lazily inside the getter: a fresh user who
-     * finishes onboarding would then start reporting true, which is exactly
-     * the behaviour this change exists to remove. So it is resolved once,
-     * behind its own marker, and written down.
+     * now". The first-run onboarding was the only writer and has been removed,
+     * so a fresh install correctly reads false and keeps the new default while
+     * every pre-existing install carries its true. It is resolved once, behind
+     * its own marker, and written down.
      */
     private fun migrateLoadLocalSongsDefault() {
         if (prefs.contains(KEY_LOAD_LOCAL_SONGS_DEFAULT_MIGRATED)) return
@@ -758,9 +758,9 @@ class ThemePreferences(context: Context) {
             return if (oldDarkMode) ThemeMode.DARK else ThemeMode.LIGHT
         }
         
-        // PN STREAM's identity is the dark/purple look; Light and System stay
+        // PN STREAM opens on the clean white look; Dark, AMOLED and System stay
         // selectable in Appearance for anyone who prefers them.
-        return ThemeMode.DARK
+        return ThemeMode.LIGHT
     }
 
     /**
